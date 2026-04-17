@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a th:href="@{/tasks/add}">Thêm mới</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>DeadLine</th>
+        <th>Priority</th>
+    </tr>
+    <tr th:each="t : ${tasks}">
+        <td th:text="${t.getId()}"></td>
+        <td th:text="${t.getTitle()}"></td>
+        <td th:text="${t.getDeadline()}"></td>
+        <td th:text="${t.getPriority()}"></td>
+    </tr>
+    </thead>
+</table>
+</body>
+</html>
