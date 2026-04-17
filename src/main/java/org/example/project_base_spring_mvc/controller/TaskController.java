@@ -42,6 +42,12 @@ public class TaskController {
         return "task-list";
     }
 
+    @GetMapping("/tasks/add")
+    public String showForm(Model model) {
+        model.addAttribute("task", new TaskItem());
+        return "task-form";
+    }
+
     @PostMapping("/tasks/add")
     public String save(
             @Valid @ModelAttribute("task") TaskItem task,
